@@ -4,7 +4,7 @@
   <script src="script_1.js" onerror=""></script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Digital School Bell & PA System - Shree Dedhgaun Secondary School</title>
+  <title>Digital School Bell & PA System</title>
   <link id="dynamicFavicon" rel="icon" type="image/png" href="">
 
   <!-- Google Fonts: Inter & Devanagari (Mukta) -->
@@ -488,8 +488,8 @@ select,
       <div class="d-flex align-items-center gap-2 overflow-hidden">
         <div class="school-brand-logo" id="uiSchoolLogoInitial">SD</div>
         <div class="overflow-hidden">
-          <h6 class="mb-0 text-white text-truncate fw-bold" id="uiSidebarSchoolName">श्री डेढगाउँ मा.वि.</h6>
-          <small class="text-info text-truncate d-block" id="uiSidebarSchoolSub">बौदिकाली-२, नवलपरासी (पूर्व)</small>
+          <h6 class="mb-0 text-white text-truncate fw-bold" id="uiSidebarSchoolName">School Name (JSON)</h6>
+          <small class="text-info text-truncate d-block" id="uiSidebarSchoolSub">School Address (JSON)</small>
         </div>
       </div>
       <button class="btn btn-sm btn-outline-light d-lg-none" id="btnCloseSidebarMobile" aria-label="Close menu">
@@ -554,6 +554,9 @@ select,
       <button class="btn btn-sm btn-danger w-100 fw-semibold shadow-sm" id="btnEmergencyStopAll">
         <i class="bi bi-stop-circle-fill me-1"></i> STOP ALL AUDIO
       </button>
+      <button class="btn btn-sm btn-outline-light w-100 fw-semibold mt-2" id="btnLogout" type="button">
+        <i class="bi bi-box-arrow-right me-1"></i> Logout / लगआउट
+      </button>
     </div>
   </aside>
 
@@ -570,8 +573,8 @@ select,
         <div class="d-none d-sm-flex align-items-center gap-2 border-end pe-3">
           <div class="header-brand-logo" id="uiHeaderSchoolLogo">SD</div>
           <div class="d-none d-xl-block" style="max-width: 210px;">
-            <div class="fw-bold small text-dark text-truncate" id="uiHeaderSchoolName">Shree Dedhgaun Secondary School</div>
-            <div class="text-muted text-truncate" style="font-size: 0.72rem;" id="uiHeaderSchoolSub">Baudikali-2, Nawalparasi (East)</div>
+            <div class="fw-bold small text-dark text-truncate" id="uiHeaderSchoolName">School Name (JSON)</div>
+            <div class="text-muted text-truncate" style="font-size: 0.72rem;" id="uiHeaderSchoolSub">School Address (JSON)</div>
           </div>
         </div>
 
@@ -629,7 +632,7 @@ select,
                   <span>Default Bell Audio Initialization (अफलाइन घण्टी अडियो स्टोरेज)</span>
                   <span class="badge bg-teal text-white" id="defaultAudioOverallBadge">Checking IndexedDB Cache...</span>
                 </h6>
-                <small class="text-muted" id="defaultAudioOverallSub">Verifying 10 default school bell MP3 files in permanent IndexedDB Blob storage...</small>
+                <small class="text-muted" id="defaultAudioOverallSub">Verifying JSON-configured default school audio files in permanent IndexedDB Blob storage...</small>
               </div>
             </div>
             <div class="d-flex flex-wrap gap-2 align-items-center">
@@ -640,7 +643,7 @@ select,
                 <i class="bi bi-arrow-counterclockwise me-1"></i> Restore Default Audio
               </button>
               <button class="btn btn-sm btn-light border" type="button" data-bs-toggle="collapse" data-bs-target="#defaultAudioDetailsCollapse" aria-expanded="false">
-                <i class="bi bi-chevron-expand me-1"></i> <span id="lblToggleDefaultAudioList">Details (10 Files)</span>
+                <i class="bi bi-chevron-expand me-1"></i> <span id="lblToggleDefaultAudioList">Details (Default Files)</span>
               </button>
             </div>
           </div>
@@ -676,7 +679,7 @@ select,
                   <span class="badge bg-teal bg-opacity-25 text-info border border-info border-opacity-25 px-2 py-1">
                     <i class="bi bi-alarm me-1"></i> UPCOMING EVENT (आगामी घण्टी)
                   </span>
-                  <span class="small text-light text-opacity-75" id="dashTodaySessionType">Shree Dedhgaun Schedule</span>
+                  <span class="small text-light text-opacity-75" id="dashTodaySessionType">School Schedule</span>
                 </div>
                 <h3 class="fw-bold mb-1" id="dashNextBellTitle">No Bell Scheduled</h3>
                 <p class="text-light text-opacity-75 mb-3 small" id="dashNextBellDetails">All scheduled bells for today are complete or automation is idle.</p>
@@ -1156,21 +1159,25 @@ select,
             <div class="card border-0 shadow-sm p-4 mb-4">
               <div class="d-flex justify-content-between align-items-center border-bottom pb-2 mb-3">
                 <h5 class="fw-bold mb-0"><i class="bi bi-building text-teal me-2"></i>Institutional & School Branding Configuration</h5>
-                <button class="btn btn-sm btn-outline-secondary" id="btnResetSectionBranding" type="button">Reset Section</button>
+                <span class="badge bg-light text-secondary border"><i class="bi bi-lock-fill me-1"></i>JSON Locked</span>
               </div>
 
+              <div class="alert alert-info py-2 small mb-3">
+                <i class="bi bi-shield-lock-fill me-1"></i>
+                विद्यालयको नाम र ठेगाना लगइन गरिएको User को <code>user_1.json</code> बाट मात्र लिइन्छ। यस Settings पेजबाट परिवर्तन गर्न मिल्दैन। परिवर्तन गर्न JSON मा सम्बन्धित User record सम्पादन गर्नुहोस्।
+              </div>
               <div class="row g-3 mb-3">
                 <div class="col-md-6">
-                  <label class="form-label small fw-semibold">School Name (English)</label>
-                  <input type="text" class="form-control" id="cfgSchoolNameEn" value="Shree Dedhgaun Secondary School">
+                  <label class="form-label small fw-semibold">School Name (English) <i class="bi bi-lock-fill text-secondary" title="Managed in user_1.json"></i></label>
+                  <input type="text" class="form-control bg-light" id="cfgSchoolNameEn" value="" readonly aria-readonly="true">
                 </div>
                 <div class="col-md-6">
-                  <label class="form-label small fw-semibold">विद्यालयको नाम (Nepali Devanagari)</label>
-                  <input type="text" class="form-control" id="cfgSchoolNameNp" value="श्री डेढगाउँ माध्यमिक विद्यालय">
+                  <label class="form-label small fw-semibold">विद्यालयको नाम (Nepali Devanagari) <i class="bi bi-lock-fill text-secondary" title="Managed in user_1.json"></i></label>
+                  <input type="text" class="form-control bg-light" id="cfgSchoolNameNp" value="" readonly aria-readonly="true">
                 </div>
                 <div class="col-md-6">
-                  <label class="form-label small fw-semibold">Address / Location</label>
-                  <input type="text" class="form-control" id="cfgSchoolAddress" value="Baudikali-2, Nawalparasi (East), Nepal">
+                  <label class="form-label small fw-semibold">Address / Location <i class="bi bi-lock-fill text-secondary" title="Managed in user_1.json"></i></label>
+                  <input type="text" class="form-control bg-light" id="cfgSchoolAddress" value="" readonly aria-readonly="true">
                 </div>
                 <div class="col-md-6">
                   <label class="form-label small fw-semibold">Time Zone (Nepal Standard Time)</label>
@@ -1666,7 +1673,7 @@ select,
         <div class="card border-0 shadow-sm p-4 mb-4">
           <h4 class="fw-bold mb-3"><i class="bi bi-shield-check text-success me-2"></i>System Operational Assurance Guide</h4>
           <div class="alert alert-info border-info">
-            <strong>Shree Dedhgaun Secondary School System Setup:</strong> Connect this administrative PC via 3.5mm audio jack to your school amplifier / PA system speakers.
+            <strong>School Bell System Setup:</strong> Connect this administrative PC via 3.5mm audio jack to your school amplifier / PA system speakers.
           </div>
           <div class="row g-3">
             <div class="col-md-6">
@@ -1741,8 +1748,8 @@ select,
       <div class="d-flex align-items-center gap-3">
         <div class="school-brand-logo" style="width: 64px; height: 64px; font-size: 1.5rem;" id="kioskSchoolLogo">SD</div>
         <div>
-          <h2 class="fw-bold mb-0 text-white" id="kioskSchoolName">श्री डेढगाउँ माध्यमिक विद्यालय</h2>
-          <div class="text-info fw-semibold" id="kioskSchoolNameEn">Shree Dedhgaun Secondary School</div>
+          <h2 class="fw-bold mb-0 text-white" id="kioskSchoolName">School Name</h2>
+          <div class="text-info fw-semibold" id="kioskSchoolNameEn">School Name</div>
           <span class="text-light text-opacity-75 small" id="kioskDate">Today's Date</span>
         </div>
       </div>
@@ -1764,7 +1771,7 @@ select,
       <div>
         System Status: <span class="badge bg-success fw-bold" id="kioskAutomationStatusBadge">ONLINE & AUTOMATED</span>
       </div>
-      <div id="kioskFooterAddress">Digital Bell Automation System - Baudikali-2, Nawalparasi East, Nepal</div>
+      <div id="kioskFooterAddress">Digital Bell Automation System</div>
       <div class="text-light text-opacity-50" id="kioskShortcutHint">Shortcut: Press ESC or Alt+X to exit</div>
     </div>
   </div>
@@ -2093,7 +2100,7 @@ select,
             <div class="col-12">
               <label class="form-label small fw-semibold">Direct Audio URL (GitHub Raw, HTTPS MP3, WAV, OGG)</label>
               <div class="input-group">
-                <input type="url" class="form-control" id="urlAudioInput" placeholder="https://raw.githubusercontent.com/dhakalvi/result.github.io/refs/heads/main/1st.mp3" required>
+                <input type="url" class="form-control" id="urlAudioInput" placeholder="https://example.com/audio.mp3" required>
                 <button class="btn btn-primary fw-semibold" type="button" id="btnFetchUrlAudio">
                   <i class="bi bi-cloud-arrow-down-fill me-1"></i> Import / Download
                 </button>
@@ -2215,89 +2222,11 @@ select,
     DELETED_DEFAULT_AUDIO: 'np_school_deleted_default_audio_v1'
   };
 
-  // Official 10 Default School Bell Audio Files (GitHub Direct Raw Endpoints)
-  const DEFAULT_BELL_AUDIO_CATALOG = [
-    {
-      id: 'default_bell_1st',
-      presetKey: 'default_1st_period',
-      title: 'First Period Bell',
-      category: 'School Bell Recording',
-      url: 'https://raw.githubusercontent.com/dhakalvi/result.github.io/refs/heads/main/1st.mp3',
-      fileName: '1st.mp3'
-    },
-    {
-      id: 'default_bell_2nd',
-      presetKey: 'default_2nd_period',
-      title: 'Second Period Bell',
-      category: 'School Bell Recording',
-      url: 'https://raw.githubusercontent.com/dhakalvi/result.github.io/refs/heads/main/2nd.mp3',
-      fileName: '2nd.mp3'
-    },
-    {
-      id: 'default_bell_3rd',
-      presetKey: 'default_3rd_period',
-      title: 'Third Period Bell',
-      category: 'School Bell Recording',
-      url: 'https://raw.githubusercontent.com/dhakalvi/result.github.io/refs/heads/main/3rd.mp3',
-      fileName: '3rd.mp3'
-    },
-    {
-      id: 'default_bell_4th',
-      presetKey: 'default_4th_period',
-      title: 'Fourth Period Bell',
-      category: 'School Bell Recording',
-      url: 'https://raw.githubusercontent.com/dhakalvi/result.github.io/refs/heads/main/4th.mp3',
-      fileName: '4th.mp3'
-    },
-    {
-      id: 'default_bell_5th',
-      presetKey: 'default_5th_period',
-      title: 'Fifth Period Bell',
-      category: 'School Bell Recording',
-      url: 'https://raw.githubusercontent.com/dhakalvi/result.github.io/refs/heads/main/5th.mp3',
-      fileName: '5th.mp3'
-    },
-    {
-      id: 'default_bell_6th',
-      presetKey: 'default_6th_period',
-      title: 'Sixth Period Bell',
-      category: 'School Bell Recording',
-      url: 'https://raw.githubusercontent.com/dhakalvi/result.github.io/refs/heads/main/6th.mp3',
-      fileName: '6th.mp3'
-    },
-    {
-      id: 'default_bell_7th',
-      presetKey: 'default_7th_period',
-      title: 'Seventh Period Bell',
-      category: 'School Bell Recording',
-      url: 'https://raw.githubusercontent.com/dhakalvi/result.github.io/refs/heads/main/7th.mp3',
-      fileName: '7th.mp3'
-    },
-    {
-      id: 'default_bell_8th',
-      presetKey: 'default_8th_period',
-      title: 'Eighth Period Bell',
-      category: 'School Bell Recording',
-      url: 'https://raw.githubusercontent.com/dhakalvi/result.github.io/refs/heads/main/8th.mp3',
-      fileName: '8th.mp3'
-    },
-    {
-      id: 'default_bell_tiffin',
-      presetKey: 'default_tiffin',
-      title: 'Mini or Full Tiffin Bell',
-      category: 'School Bell Recording',
-      url: 'https://raw.githubusercontent.com/dhakalvi/result.github.io/refs/heads/main/tiffin-min%20itiffin.mp3',
-      fileName: 'tiffin-min itiffin.mp3'
-    },
-    {
-      id: 'default_bell_start_end',
-      presetKey: 'default_start_end',
-      title: 'School Start or End Bell',
-      category: 'School Bell Recording',
-      url: 'https://raw.githubusercontent.com/dhakalvi/result.github.io/refs/heads/main/Start-End.mp3',
-      fileName: 'Start-End.mp3'
-    }
-  ];
+  // Default audio metadata is loaded only from user_1.json after login.
+  // The same global catalog is shared by all school users; binary files are
+  // cached once in the shared IndexedDB audioTracks store.
+  let DEFAULT_BELL_AUDIO_CATALOG = [];
+  let DEFAULT_ANTHEM_AUDIO_CATALOG = [];
 
   // Durable ID -> Default Preset Mapping so renaming an event never breaks its linked default audio
   const EVENT_ID_DEFAULT_PRESET_MAP = {
@@ -2341,9 +2270,10 @@ select,
   }
 
   const DEFAULT_SETTINGS = {
-    schoolNameEn: 'Shree Dedhgaun Secondary School',
-    schoolNameNp: 'श्री डेढगाउँ माध्यमिक विद्यालय',
-    address: 'Baudikali-2, Nawalparasi (East), Nepal',
+    // School identity is supplied by the authenticated user record in user_1.json.
+    schoolNameEn: '',
+    schoolNameNp: '',
+    address: '',
     defaultSound: 'schoolbell',
     // High-precision millisecond defaults (also maintains legacy seconds compatibility)
     ringDuration: 3,
@@ -2369,7 +2299,7 @@ select,
     kioskAutoAfterMinutes: 0,
     kioskHideExitDelay: 5000,
     kioskExitShortcut: 'Escape',
-    kioskFooterText: 'Digital Bell Automation System - Baudikali-2, Nawalparasi East, Nepal',
+    kioskFooterText: 'Digital Bell Automation System',
     // Reliability policies
     skipMissedOnWake: true,
     autoStartPrompt: false,
@@ -2779,15 +2709,19 @@ select,
     constructor() {
       this.dbName = 'NepalSchoolBellAudioDB';
       this.storeName = 'audioTracks';
-      this.assetsStoreName = 'systemAssets'; // Stores schoolLogo & kioskWallpaper blobs
+      this.assetsStoreName = 'systemAssets'; // Per-school logo and wallpaper blobs
+      this.appDataStoreName = 'appData'; // Per-school settings, schedules, templates, logs and execution state
+      this.currentUsername = '';
+      this.hiddenDefaultKeys = new Set();
+      this.configuredDefaultKeys = new Set();
       this.db = null;
     }
 
     async init() {
       return new Promise((resolve, reject) => {
         try {
-          // Upgrade DB version to 2 to add systemAssets while preserving existing audioTracks
-          const req = indexedDB.open(this.dbName, 2);
+          // Upgrade to v3. Existing audioTracks and systemAssets are preserved.
+          const req = indexedDB.open(this.dbName, 3);
           req.onupgradeneeded = (e) => {
             const db = e.target.result;
             if (!db.objectStoreNames.contains(this.storeName)) {
@@ -2795,6 +2729,9 @@ select,
             }
             if (!db.objectStoreNames.contains(this.assetsStoreName)) {
               db.createObjectStore(this.assetsStoreName, { keyPath: 'key' });
+            }
+            if (!db.objectStoreNames.contains(this.appDataStoreName)) {
+              db.createObjectStore(this.appDataStoreName, { keyPath: 'key' });
             }
           };
           req.onsuccess = (e) => {
@@ -2833,7 +2770,19 @@ select,
       });
     }
 
-    async getAllTracks() {
+    setUserContext(username) {
+      this.currentUsername = String(username || '').trim();
+    }
+
+    setHiddenDefaultKeys(keys) {
+      this.hiddenDefaultKeys = new Set(Array.isArray(keys) ? keys : []);
+    }
+
+    setConfiguredDefaultKeys(keys) {
+      this.configuredDefaultKeys = new Set(Array.isArray(keys) ? keys : []);
+    }
+
+    async getAllTracksRaw() {
       if (!this.db) await this.init();
       return new Promise((resolve, reject) => {
         try {
@@ -2845,6 +2794,21 @@ select,
         } catch (err) {
           reject(err);
         }
+      });
+    }
+
+    async getAllTracks() {
+      const allTracks = await this.getAllTracksRaw();
+      if (!this.currentUsername) return allTracks;
+      return allTracks.filter(track => {
+        const isSharedDefault = track.sharedDefault === true || track.isDefaultAudio === true || track.isDefaultAnthem === true;
+        if (isSharedDefault) {
+          const defaultKey = track.defaultPresetKey || '';
+          // Only JSON-configured defaults are offered in the gallery. Removing an item
+          // from user_1.json therefore removes it from the active default library.
+          return !!defaultKey && this.configuredDefaultKeys.has(defaultKey) && !this.hiddenDefaultKeys.has(defaultKey);
+        }
+        return track.ownerUsername === this.currentUsername;
       });
     }
 
@@ -2908,13 +2872,50 @@ select,
       });
     }
 
+    async saveData(key, value) {
+      if (!this.db) await this.init();
+      return new Promise((resolve, reject) => {
+        try {
+          const tx = this.db.transaction([this.appDataStoreName], 'readwrite');
+          tx.objectStore(this.appDataStoreName).put({ key, value, updatedAt: Date.now() });
+          tx.oncomplete = () => resolve(true);
+          tx.onerror = (e) => reject(e.target.error || new Error('IndexedDB app-data write failed'));
+        } catch (err) { reject(err); }
+      });
+    }
+
+    async getData(key) {
+      if (!this.db) await this.init();
+      return new Promise((resolve, reject) => {
+        try {
+          const tx = this.db.transaction([this.appDataStoreName], 'readonly');
+          const req = tx.objectStore(this.appDataStoreName).get(key);
+          req.onsuccess = () => resolve(req.result || null);
+          req.onerror = (e) => reject(e.target.error);
+        } catch (err) { reject(err); }
+      });
+    }
+
+    async deleteData(key) {
+      if (!this.db) await this.init();
+      return new Promise((resolve, reject) => {
+        try {
+          const tx = this.db.transaction([this.appDataStoreName], 'readwrite');
+          tx.objectStore(this.appDataStoreName).delete(key);
+          tx.oncomplete = () => resolve(true);
+          tx.onerror = (e) => reject(e.target.error);
+        } catch (err) { reject(err); }
+      });
+    }
+
     async clearAllStores() {
       if (!this.db) await this.init();
       return new Promise((resolve, reject) => {
         try {
-          const tx = this.db.transaction([this.storeName, this.assetsStoreName], 'readwrite');
+          const tx = this.db.transaction([this.storeName, this.assetsStoreName, this.appDataStoreName], 'readwrite');
           tx.objectStore(this.storeName).clear();
           tx.objectStore(this.assetsStoreName).clear();
+          tx.objectStore(this.appDataStoreName).clear();
           tx.oncomplete = () => resolve(true);
           tx.onerror = (e) => reject(e.target.error);
         } catch (err) {
@@ -3583,7 +3584,8 @@ select,
   // 7. RESILIENT BELL SCHEDULER ENGINE (SLEEP WAKE, MULTI-EVENT & QUEUE GUARD)
   // ============================================================================
   class SchoolScheduler {
-    constructor(audioEngine, speechBroadcaster, dbStore, calendarEngine) {
+    constructor(audioEngine, speechBroadcaster, dbStore, calendarEngine, storagePrefix = '') {
+      this.storagePrefix = storagePrefix;
       this.audio = audioEngine;
       this.speech = speechBroadcaster;
       this.db = dbStore;
@@ -3602,7 +3604,7 @@ select,
     loadExecutedToday() {
       const todayKey = this.calendar.getKathmanduNow().isoDate;
       this.currentDayString = todayKey;
-      const raw = localStorage.getItem(STORAGE_KEYS.EXECUTED_TODAY);
+      const raw = localStorage.getItem(this.storagePrefix + STORAGE_KEYS.EXECUTED_TODAY);
       if (raw) {
         try {
           const parsed = JSON.parse(raw);
@@ -3619,10 +3621,14 @@ select,
     }
 
     saveExecutedToday() {
-      localStorage.setItem(STORAGE_KEYS.EXECUTED_TODAY, JSON.stringify({
+      const executionState = {
         date: this.currentDayString,
         list: Array.from(this.executedToday)
-      }));
+      };
+      localStorage.setItem(this.storagePrefix + STORAGE_KEYS.EXECUTED_TODAY, JSON.stringify(executionState));
+      this.db.saveData(this.storagePrefix + STORAGE_KEYS.EXECUTED_TODAY, executionState).catch(err =>
+        console.warn('IndexedDB execution-state save failed:', err)
+      );
     }
 
     start() {
@@ -3908,12 +3914,16 @@ select,
   // 8. MAIN APPLICATION CONTROLLER
   // ============================================================================
   class AppController {
-    constructor() {
+    constructor(userProfile) {
+      this.userProfile = userProfile || {};
+      this.username = String(this.userProfile.Username || 'guest').trim() || 'guest';
+      this.storagePrefix = 'school_bell_user_' + encodeURIComponent(this.username) + '__';
       this.calendar = new NepalCalendarEngine();
       this.db = new IndexedDBAudioStore();
+      this.db.setUserContext(this.username);
       this.audio = new AudioEngine();
       this.speech = new SpeechBroadcaster();
-      this.scheduler = new SchoolScheduler(this.audio, this.speech, this.db, this.calendar);
+      this.scheduler = new SchoolScheduler(this.audio, this.speech, this.db, this.calendar, this.storagePrefix);
 
       this.settings = this.loadSettings();
       this.schedule = this.loadSchedule();
@@ -3959,42 +3969,186 @@ select,
         } catch (e) {}
       }
 
-      // 2. Initialize IndexedDB
+      // 2. Initialize IndexedDB (v3 retains the previous audio and asset stores).
       try {
         await this.db.init();
       } catch (err) {
         this.showToast('Warning: IndexedDB initialization encountered an issue.');
+        throw err;
       }
 
-      // 3. Synchronize deleted default audio keys from IndexedDB systemAssets & LocalStorage
+      // 3. Migrate this school's old LocalStorage data into its own IndexedDB keys.
+      await this.hydrateUserDataFromIndexedDB();
+      this.scheduler.loadExecutedToday();
+
+      // 4. Synchronize this school's deleted-default list.
       await this.syncDeletedDefaultKeysFromDB();
 
-      // 4. Bind UI and system wake/online events
+      // 5. Bind UI and system wake/online events
       this.bindEvents();
       await this.restoreBrandingAssetsFromDB();
 
-      // 5. Persist normalized schedule (ensuring durable defaultPresetKey on all events)
-      localStorage.setItem(STORAGE_KEYS.SCHEDULE, JSON.stringify(this.schedule));
+      // 6. Persist normalized schedule (ensuring durable defaultPresetKey on all events)
+      await this.saveAppData('SCHEDULE', this.schedule);
 
-      // 6. Render UI & Start Live Nepal Clock
+      // 7. Render UI & Start Live Nepal Clock
       this.renderAll();
       this.startClock();
 
-      // 7. Initialize AudioContext & Automatically Start Bell Scheduler Engine immediately
+      // 8. Initialize AudioContext & Automatically Start Bell Scheduler Engine immediately
       this.audio.initContext();
       this.scheduler.start();
       this.runDiagnostics();
 
-      // 8. Initialize Default Bell Audio Offline Cache (downloads missing non-deleted MP3s in background)
+      // 9. Initialize Default Bell Audio Offline Cache (downloads missing non-deleted MP3s in background)
       this.initializeDefaultBellAudioLibrary(false);
 
-      // 9. Automatically download and persist Nepal's National Anthem for offline playback
+      // 10. Automatically download and persist Nepal's National Anthem for offline playback
       this.initializeDefaultAnthemAudio();
+    }
+
+    storageKey(name) {
+      return this.storagePrefix + STORAGE_KEYS[name];
+    }
+
+    assetKey(name) {
+      return this.storagePrefix + name;
+    }
+
+    async saveAppData(name, value) {
+      const key = this.storageKey(name);
+      try {
+        localStorage.setItem(key, JSON.stringify(value)); // Compatibility mirror for older app/backup routines.
+      } catch (err) {
+        console.warn('LocalStorage mirror failed:', err);
+      }
+      try {
+        await this.db.saveData(key, value);
+      } catch (err) {
+        console.error('IndexedDB app-data save failed:', err);
+        this.showToast('Warning: App data could not be saved to IndexedDB. Export a backup before closing.');
+      }
+    }
+
+    async hydrateUserDataFromIndexedDB() {
+      const names = ['SETTINGS', 'SCHEDULE', 'TEMPLATES', 'LOGS', 'EXECUTED_TODAY', 'DELETED_DEFAULT_AUDIO'];
+      const migrationFlag = await this.db.getData('__legacyLocalStorageMigrated_v3');
+      const mayImportLegacy = !migrationFlag?.value?.done;
+
+      // The pre-multi-user app stored one unscoped school profile in LocalStorage/IndexedDB.
+      // Match its saved school name to user_1.json before assigning that legacy data. This
+      // prevents the first unrelated school account from inheriting another school's records.
+      let legacyOwnerUsername = '';
+      if (mayImportLegacy) {
+        let legacySettings = {};
+        try {
+          legacySettings = JSON.parse(localStorage.getItem(STORAGE_KEYS.SETTINGS) || '{}');
+        } catch (e) {}
+        const legacyNames = [legacySettings.schoolNameEn, legacySettings.schoolNameNp]
+          .map(value => String(value || '').trim().toLocaleLowerCase())
+          .filter(Boolean);
+        const knownUsers = window.__schoolBellUserDatabase?.users || [];
+        if (legacyNames.length) {
+          const matchingUser = knownUsers.find(user => {
+            const namesFromJson = [user.SchoolNameEn, user.SchoolNameNp, user.SchoolName]
+              .map(value => String(value || '').trim().toLocaleLowerCase())
+              .filter(Boolean);
+            return namesFromJson.some(name => legacyNames.includes(name));
+          });
+          legacyOwnerUsername = matchingUser ? String(matchingUser.Username || '').trim() : '';
+        } else {
+          // If the old installation has no saved school identity, first successful login
+          // becomes the migration owner. This one-time fallback preserves older backups/data.
+          legacyOwnerUsername = this.username;
+        }
+      }
+      const canImportLegacyForThisUser = mayImportLegacy && legacyOwnerUsername === this.username;
+
+      for (const name of names) {
+        const key = this.storageKey(name);
+        let record = await this.db.getData(key);
+        let value = record ? record.value : null;
+
+        if (value === null || value === undefined) {
+          const scopedRaw = localStorage.getItem(key);
+          if (scopedRaw) {
+            try { value = JSON.parse(scopedRaw); } catch (e) { value = null; }
+          }
+        }
+
+        // Import the old un-namespaced data only once, preserving the first school's existing setup.
+        if ((value === null || value === undefined) && canImportLegacyForThisUser) {
+          const legacyRaw = localStorage.getItem(STORAGE_KEYS[name]);
+          if (legacyRaw) {
+            try { value = JSON.parse(legacyRaw); } catch (e) { value = null; }
+          }
+        }
+
+        if (value !== null && value !== undefined) {
+          await this.db.saveData(key, value);
+          try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) {}
+        }
+      }
+
+      if (canImportLegacyForThisUser) {
+        await this.db.saveData('__legacyLocalStorageMigrated_v3', {
+          done: true,
+          migratedTo: this.username,
+          matchedLegacySchool: legacyOwnerUsername,
+          migratedAt: new Date().toISOString()
+        });
+      }
+
+      // Preserve all default audio globally. Assign unowned legacy custom uploads only to
+      // the school that matched the old school profile; do not leak them to other users.
+      const legacyTracks = await this.db.getAllTracksRaw();
+      for (const track of legacyTracks) {
+        if (track.isDefaultAudio || track.isDefaultAnthem || track.sharedDefault) {
+          if (!track.sharedDefault) {
+            track.sharedDefault = true;
+            await this.db.saveTrack(track);
+          }
+        } else if (!track.ownerUsername && canImportLegacyForThisUser) {
+          track.ownerUsername = this.username;
+          await this.db.saveTrack(track);
+        }
+      }
+
+      // Move old global branding assets only into the matched legacy school's namespace.
+      if (canImportLegacyForThisUser) for (const assetName of ['schoolLogo', 'kioskWallpaper', 'deletedDefaultAudioKeys']) {
+        const scopedAsset = await this.db.getAsset(this.assetKey(assetName));
+        if (!scopedAsset) {
+          const legacyAsset = await this.db.getAsset(assetName);
+          if (legacyAsset) {
+            const copy = { ...legacyAsset };
+            delete copy.key;
+            await this.db.saveAsset(this.assetKey(assetName), copy);
+          }
+        }
+      }
+
+      // Rebuild runtime state from this user's IndexedDB-backed compatibility values.
+      this.settings = this.loadSettings();
+      this.applyUserIdentityToSettings();
+      this.schedule = this.loadSchedule();
+      this.templates = this.loadTemplates();
+      this.logs = this.loadLogs();
+      this.deletedDefaultKeys = this.loadDeletedDefaultAudioKeys();
+      this.db.setHiddenDefaultKeys(Array.from(this.deletedDefaultKeys));
+    }
+
+    applyUserIdentityToSettings() {
+      const en = String(this.userProfile.SchoolNameEn || this.userProfile.SchoolName || this.username).trim();
+      const np = String(this.userProfile.SchoolNameNp || this.userProfile.SchoolName || en).trim();
+      const address = String(this.userProfile.SchoolAddress || this.userProfile.Address || '').trim();
+      this.settings.schoolNameEn = en;
+      this.settings.schoolNameNp = np;
+      this.settings.address = address;
     }
 
     loadDeletedDefaultAudioKeys() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEYS.DELETED_DEFAULT_AUDIO);
+        const raw = localStorage.getItem(this.storageKey('DELETED_DEFAULT_AUDIO'));
         const arr = raw ? JSON.parse(raw) : [];
         return new Set(Array.isArray(arr) ? arr : []);
       } catch (e) {
@@ -4004,19 +4158,24 @@ select,
 
     async syncDeletedDefaultKeysFromDB() {
       try {
-        const rec = await this.db.getAsset('deletedDefaultAudioKeys');
+        const rec = await this.db.getAsset(this.assetKey('deletedDefaultAudioKeys'));
         if (rec && Array.isArray(rec.keys)) {
           rec.keys.forEach(k => this.deletedDefaultKeys.add(k));
-          localStorage.setItem(STORAGE_KEYS.DELETED_DEFAULT_AUDIO, JSON.stringify(Array.from(this.deletedDefaultKeys)));
+          const mergedKeys = Array.from(this.deletedDefaultKeys);
+          localStorage.setItem(this.storageKey('DELETED_DEFAULT_AUDIO'), JSON.stringify(mergedKeys));
+          await this.db.saveData(this.storageKey('DELETED_DEFAULT_AUDIO'), mergedKeys);
+          this.db.setHiddenDefaultKeys(mergedKeys);
         }
       } catch (e) {}
     }
 
     async saveDeletedDefaultAudioKeys() {
       const arr = Array.from(this.deletedDefaultKeys);
-      localStorage.setItem(STORAGE_KEYS.DELETED_DEFAULT_AUDIO, JSON.stringify(arr));
+      localStorage.setItem(this.storageKey('DELETED_DEFAULT_AUDIO'), JSON.stringify(arr));
       try {
-        await this.db.saveAsset('deletedDefaultAudioKeys', { keys: arr });
+        await this.db.saveData(this.storageKey('DELETED_DEFAULT_AUDIO'), arr);
+        this.db.setHiddenDefaultKeys(arr);
+        await this.db.saveAsset(this.assetKey('deletedDefaultAudioKeys'), { keys: arr });
       } catch (e) {}
     }
 
@@ -4181,10 +4340,13 @@ select,
       try {
         if (forceRestoreAll) {
           this.deletedDefaultKeys.clear();
+          this.db.setHiddenDefaultKeys([]);
           await this.saveDeletedDefaultAudioKeys();
         }
 
-        const existingTracks = await this.db.getAllTracks();
+        // Use the raw store here so an older cached default (from v2 or an old backup)
+        // can be recognized and upgraded with its new JSON presetKey instead of re-downloaded.
+        const existingTracks = await this.db.getAllTracksRaw();
         const itemsToDownload = [];
 
         for (const defItem of DEFAULT_BELL_AUDIO_CATALOG) {
@@ -4195,11 +4357,16 @@ select,
             (t.sourceUrl && t.sourceUrl.toLowerCase() === defItem.url.toLowerCase())
           );
 
-          if (cached && cached.blob instanceof Blob && cached.blob.size > 256) {
+          if (!forceRestoreAll && this.deletedDefaultKeys.has(defItem.presetKey)) {
+            this.defaultAudioStatusMap[defItem.presetKey] = {
+              state: 'Deleted', progress: 0, size: 0, error: 'Hidden for this school by its user'
+            };
+          } else if (cached && cached.blob instanceof Blob && cached.blob.size > 256) {
             // Ensure metadata fields are normalized on existing record
-            if (!cached.defaultPresetKey || !cached.isDefaultAudio || !cached.cacheStatus) {
+            if (!cached.defaultPresetKey || !cached.isDefaultAudio || !cached.cacheStatus || !cached.sharedDefault) {
               cached.defaultPresetKey = defItem.presetKey;
               cached.isDefaultAudio = true;
+              cached.sharedDefault = true;
               cached.cacheStatus = 'Cached';
               cached.downloadDate = cached.downloadDate || new Date().toISOString();
               await this.db.saveTrack(cached);
@@ -4209,13 +4376,6 @@ select,
               progress: 100,
               size: cached.size || cached.blob.size,
               error: null
-            };
-          } else if (!forceRestoreAll && this.deletedDefaultKeys.has(defItem.presetKey)) {
-            this.defaultAudioStatusMap[defItem.presetKey] = {
-              state: 'Deleted',
-              progress: 0,
-              size: 0,
-              error: 'Manually deleted by user'
             };
           } else {
             this.defaultAudioStatusMap[defItem.presetKey] = {
@@ -4276,6 +4436,7 @@ select,
               cacheStatus: 'Cached',
               defaultPresetKey: defItem.presetKey,
               isDefaultAudio: true,
+              sharedDefault: true,
               createdAt: Date.now(),
               blob
             };
@@ -4315,20 +4476,19 @@ select,
     // ========================================================================
     // NEPAL NATIONAL ANTHEM: AUTOMATIC DOWNLOAD & PERMANENT OFFLINE STORAGE
     // ========================================================================
-    async initializeDefaultAnthemAudio() {
+    async initializeDefaultAnthemAudio(forceRestoreAll = false) {
       if (this.isDownloadingAnthem) return;
       this.isDownloadingAnthem = true;
 
-      const anthem = {
-        id: 'default_nepal_national_anthem',
-        title: 'सयौं थुँगा फूलका | Sayaun Thunga Phool Ka | National Anthem of Nepal',
-        category: 'National Anthem',
-        url: 'https://github.com/dhakalvi/result.github.io/raw/refs/heads/main/National%20Anthem.mp3',
-        referenceUrl: 'https://www.youtube.com/watch?v=zCeA5AbqMz0'
-      };
+      const anthemList = DEFAULT_ANTHEM_AUDIO_CATALOG.filter(item => item.enabled !== false);
+      if (!anthemList.length) { this.isDownloadingAnthem = false; return; }
 
       try {
-        const existingTracks = await this.db.getAllTracks();
+        for (const anthem of anthemList) {
+        const anthemPresetKey = anthem.presetKey || `default_${anthem.id}`;
+        if (forceRestoreAll) this.deletedDefaultKeys.delete(anthemPresetKey);
+        if (this.deletedDefaultKeys.has(anthemPresetKey)) continue;
+        const existingTracks = await this.db.getAllTracksRaw();
         const cached = existingTracks.find(track =>
           track.id === anthem.id ||
           (track.sourceUrl && this.normalizeDirectAudioUrl(track.sourceUrl) === this.normalizeDirectAudioUrl(anthem.url))
@@ -4336,15 +4496,17 @@ select,
 
         if (cached && cached.blob instanceof Blob && cached.blob.size > 256) {
           cached.title = anthem.title;
-          cached.category = anthem.category;
+          cached.category = anthem.category || 'National Anthem';
           cached.sourceUrl = anthem.url;
-          cached.referenceUrl = anthem.referenceUrl;
+          cached.referenceUrl = anthem.referenceUrl || '';
           cached.cacheStatus = 'Cached';
           cached.isDefaultAnthem = true;
           cached.isDefaultAudio = false;
+          cached.sharedDefault = true;
+          cached.defaultPresetKey = anthemPresetKey;
           cached.downloadDate = cached.downloadDate || new Date().toISOString();
           await this.db.saveTrack(cached);
-          return;
+          continue;
         }
 
         if (navigator.onLine === false) return;
@@ -4354,9 +4516,9 @@ select,
         const record = {
           id: anthem.id,
           title: anthem.title,
-          category: anthem.category,
+          category: anthem.category || 'National Anthem',
           sourceUrl: anthem.url,
-          referenceUrl: anthem.referenceUrl,
+          referenceUrl: anthem.referenceUrl || '',
           size: blob.size,
           type: blob.type || 'audio/mpeg',
           duration,
@@ -4364,17 +4526,21 @@ select,
           cacheStatus: 'Cached',
           isDefaultAudio: false,
           isDefaultAnthem: true,
+          sharedDefault: true,
+          defaultPresetKey: anthemPresetKey,
           createdAt: Date.now(),
           blob
         };
 
         await this.db.saveTrack(record);
         this.log('National Anthem Offline Cache', 'Automatically downloaded and saved Nepal National Anthem to IndexedDB for offline playback.');
-        this.showToast('🇳🇵 Nepal National Anthem downloaded and saved for offline playback.');
+        this.showToast(`${anthem.title || 'Default anthem'} downloaded and saved for offline playback.`);
+        }
       } catch (err) {
         this.log('National Anthem Offline Cache', `Automatic download pending/failed: ${err.message || 'Download failed'}`, 'error');
       } finally {
         this.isDownloadingAnthem = false;
+        this.db.setHiddenDefaultKeys(Array.from(this.deletedDefaultKeys));
         await this.renderAudioGallery();
       }
     }
@@ -4391,6 +4557,16 @@ select,
       const retryBtn = document.getElementById('btnDashDownloadMissingDefaults');
 
       if (!grid) return;
+      if (!DEFAULT_BELL_AUDIO_CATALOG.length) {
+        grid.innerHTML = '<div class="col-12"><div class="alert alert-warning mb-0 small">No default bell tracks are enabled in <code>user_1.json</code>. Add audio entries to <code>global.defaultAudioCatalog</code> and sign in again.</div></div>';
+        if (badge) { badge.className = 'badge bg-warning text-dark'; badge.textContent = 'No JSON Default Tracks'; }
+        if (sub) sub.textContent = 'Default audio downloads are managed from user_1.json.';
+        if (bar) bar.style.width = '0%';
+        if (cachedCountEl) cachedCountEl.textContent = '0/0';
+        if (failedCountEl) failedCountEl.textContent = '0';
+        if (totalSizeEl) totalSizeEl.textContent = '0.00 MB';
+        return;
+      }
 
       let cachedCount = 0;
       let downloadingCount = 0;
@@ -4529,7 +4705,7 @@ select,
     }
 
     loadSettings() {
-      const data = localStorage.getItem(STORAGE_KEYS.SETTINGS);
+      const data = localStorage.getItem(this.storageKey('SETTINGS'));
       if (!data) return { ...DEFAULT_SETTINGS };
       try {
         const parsed = JSON.parse(data);
@@ -4548,12 +4724,18 @@ select,
     }
 
     saveSettings(newSettings) {
-      this.settings = { ...this.settings, ...newSettings };
+      const safeSettings = { ...(newSettings || {}) };
+      delete safeSettings.schoolNameEn;
+      delete safeSettings.schoolNameNp;
+      delete safeSettings.address;
+      this.settings = { ...this.settings, ...safeSettings };
+      this.applyUserIdentityToSettings();
       // Keep legacy seconds properties in sync
       this.settings.ringDuration = +(this.settings.ringDurationMs / 1000).toFixed(2);
       this.settings.ringInterval = +(this.settings.ringIntervalMs / 1000).toFixed(2);
 
-      localStorage.setItem(STORAGE_KEYS.SETTINGS, JSON.stringify(this.settings));
+      this.saveAppData('SETTINGS', this.settings);
+      this.applyUserIdentityToSettings();
       this.applySettingsToUI();
       this.updateDynamicTitleAndFavicon();
       this.applyKioskVisualConfiguration();
@@ -4563,7 +4745,7 @@ select,
     }
 
     loadSchedule() {
-      const data = localStorage.getItem(STORAGE_KEYS.SCHEDULE);
+      const data = localStorage.getItem(this.storageKey('SCHEDULE'));
       if (!data) return DEFAULT_SCHEDULE.map(i => normalizeScheduleItem(i, this.settings));
       try {
         const parsed = JSON.parse(data);
@@ -4575,7 +4757,7 @@ select,
 
     saveSchedule(newList) {
       this.schedule = newList.map(i => normalizeScheduleItem(i, this.settings));
-      localStorage.setItem(STORAGE_KEYS.SCHEDULE, JSON.stringify(this.schedule));
+      this.saveAppData('SCHEDULE', this.schedule);
       this.renderScheduleTables();
       this.updateCountdown();
       this.updateDashboardMetrics();
@@ -4586,7 +4768,7 @@ select,
     }
 
     loadTemplates() {
-      const data = localStorage.getItem(STORAGE_KEYS.TEMPLATES);
+      const data = localStorage.getItem(this.storageKey('TEMPLATES'));
       if (!data) return [...DEFAULT_TEMPLATES];
       try {
         return JSON.parse(data);
@@ -4597,12 +4779,12 @@ select,
 
     saveTemplates(tpls) {
       this.templates = tpls;
-      localStorage.setItem(STORAGE_KEYS.TEMPLATES, JSON.stringify(this.templates));
+      this.saveAppData('TEMPLATES', this.templates);
       this.renderTemplates();
     }
 
     loadLogs() {
-      const data = localStorage.getItem(STORAGE_KEYS.LOGS);
+      const data = localStorage.getItem(this.storageKey('LOGS'));
       if (!data) return [];
       try {
         return JSON.parse(data);
@@ -4622,13 +4804,14 @@ select,
       };
       this.logs.unshift(item);
       if (this.logs.length > 150) this.logs.pop();
-      localStorage.setItem(STORAGE_KEYS.LOGS, JSON.stringify(this.logs));
+      this.saveAppData('LOGS', this.logs);
       this.renderLogs();
     }
 
     clearLogs() {
       this.logs = [];
-      localStorage.removeItem(STORAGE_KEYS.LOGS);
+      localStorage.removeItem(this.storageKey('LOGS'));
+      this.db.deleteData(this.storageKey('LOGS')).catch(() => {});
       this.renderLogs();
       this.showToast('Audit event logs cleared.');
     }
@@ -4638,14 +4821,14 @@ select,
     // ==========================================================================
     async restoreBrandingAssetsFromDB() {
       try {
-        const logoAsset = await this.db.getAsset('schoolLogo');
+        const logoAsset = await this.db.getAsset(this.assetKey('schoolLogo'));
         if (logoAsset && logoAsset.blob instanceof Blob) {
           this.setLogoDisplayFromBlob(logoAsset.blob);
         } else {
           this.clearLogoDisplayToInitials();
         }
 
-        const wallAsset = await this.db.getAsset('kioskWallpaper');
+        const wallAsset = await this.db.getAsset(this.assetKey('kioskWallpaper'));
         if (wallAsset && wallAsset.blob instanceof Blob) {
           this.setWallpaperDisplayFromBlob(wallAsset.blob);
         } else {
@@ -4659,7 +4842,7 @@ select,
     }
 
     getSchoolInitials() {
-      const name = (this.settings.schoolNameEn || 'SD').trim();
+      const name = (this.settings.schoolNameEn || this.username || 'S').trim();
       const words = name.split(/\s+/).filter(Boolean);
       if (words.length >= 2) {
         return (words[0][0] + words[1][0]).toUpperCase();
@@ -4714,7 +4897,8 @@ select,
     }
 
     updateDynamicTitleAndFavicon() {
-      const schoolEn = this.settings.schoolNameEn || 'Shree Dedhgaun Secondary School';
+      this.applyUserIdentityToSettings();
+      const schoolEn = this.settings.schoolNameEn || this.username;
       const schoolNp = this.settings.schoolNameNp || '';
       document.title = schoolNp
         ? `${schoolNp} (${schoolEn}) — Digital School Bell & PA System`
@@ -5101,8 +5285,9 @@ select,
     }
 
     applySettingsToUI() {
-      const nameNp = this.settings.schoolNameNp || this.settings.schoolNameEn;
-      const nameEn = this.settings.schoolNameEn || 'Shree Dedhgaun Secondary School';
+      this.applyUserIdentityToSettings();
+      const nameNp = this.settings.schoolNameNp || this.settings.schoolNameEn || this.username;
+      const nameEn = this.settings.schoolNameEn || this.username;
 
       document.getElementById('uiSidebarSchoolName').textContent = nameNp;
       document.getElementById('uiSidebarSchoolSub').textContent = this.settings.address;
@@ -5938,6 +6123,8 @@ select,
         duration: this.pendingUrlAudioData.duration,
         downloadDate: this.pendingUrlAudioData.downloadDate || new Date().toISOString(),
         cacheStatus: 'Cached',
+        ownerUsername: this.username,
+        sharedDefault: false,
         createdAt: Date.now(),
         blob: this.pendingUrlAudioData.blob
       };
@@ -5986,8 +6173,8 @@ select,
       try {
         this.setBackupProgress(true, 'Collecting settings, schedules, and IndexedDB assets...', 15);
         const tracks = await this.db.getAllTracks();
-        const logoAsset = await this.db.getAsset('schoolLogo');
-        const wallAsset = await this.db.getAsset('kioskWallpaper');
+        const logoAsset = await this.db.getAsset(this.assetKey('schoolLogo'));
+        const wallAsset = await this.db.getAsset(this.assetKey('kioskWallpaper'));
 
         const zipEntries = [];
         const audioMetaList = [];
@@ -6008,6 +6195,11 @@ select,
             sourceUrl: t.sourceUrl || '',
             duration: t.duration || 0,
             createdAt: t.createdAt || Date.now(),
+            ownerUsername: t.ownerUsername || '',
+            sharedDefault: !!t.sharedDefault,
+            isDefaultAudio: !!t.isDefaultAudio,
+            isDefaultAnthem: !!t.isDefaultAnthem,
+            defaultPresetKey: t.defaultPresetKey || '',
             zipFile: binName
           });
           this.setBackupProgress(true, `Packaging audio track ${i + 1} of ${tracks.length}...`, 20 + Math.round(((i + 1) / Math.max(1, tracks.length)) * 55));
@@ -6045,7 +6237,7 @@ select,
         this.setBackupProgress(true, 'Generating uncompressed ZIP archive...', 90);
         const zipBlob = PureZipArchive.createZipBlob(zipEntries);
         const dateStr = this.calendar.getKathmanduNow().isoDate;
-        this.triggerDownload(zipBlob, `shree_dedhgaun_complete_backup_${dateStr}.zip`);
+        this.triggerDownload(zipBlob, `school_bell_${this.username}_complete_backup_${dateStr}.zip`);
 
         this.setBackupProgress(true, 'Complete ZIP backup downloaded!', 100);
         setTimeout(() => this.setBackupProgress(false), 2500);
@@ -6084,6 +6276,11 @@ select,
             sourceUrl: t.sourceUrl || '',
             duration: t.duration || 0,
             createdAt: t.createdAt || Date.now(),
+            ownerUsername: t.ownerUsername || '',
+            sharedDefault: !!t.sharedDefault,
+            isDefaultAudio: !!t.isDefaultAudio,
+            isDefaultAnthem: !!t.isDefaultAnthem,
+            defaultPresetKey: t.defaultPresetKey || '',
             zipFile: binName
           });
         }
@@ -6101,7 +6298,7 @@ select,
 
         const zipBlob = PureZipArchive.createZipBlob(zipEntries);
         const dateStr = this.calendar.getKathmanduNow().isoDate;
-        this.triggerDownload(zipBlob, `shree_dedhgaun_audio_library_${dateStr}.zip`);
+        this.triggerDownload(zipBlob, `school_bell_${this.username}_audio_library_${dateStr}.zip`);
         this.setBackupProgress(false);
         this.showToast(`Exported ${tracks.length} audio tracks to ZIP.`);
       } catch (err) {
@@ -6122,7 +6319,7 @@ select,
       };
       const blob = new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' });
       const dateStr = this.calendar.getKathmanduNow().isoDate;
-      this.triggerDownload(blob, `shree_dedhgaun_settings_backup_${dateStr}.json`);
+      this.triggerDownload(blob, `school_bell_${this.username}_settings_backup_${dateStr}.json`);
       this.showToast('Settings & Schedule backup (.json) downloaded.');
     }
 
@@ -6209,7 +6406,8 @@ select,
           this.settings = policy === 'replace'
             ? { ...DEFAULT_SETTINGS, ...manifest.settings }
             : { ...this.settings, ...manifest.settings };
-          localStorage.setItem(STORAGE_KEYS.SETTINGS, JSON.stringify(this.settings));
+          this.applyUserIdentityToSettings();
+          this.saveAppData('SETTINGS', this.settings);
           restoredItemsSummary.push('Settings & Voice Config');
         }
 
@@ -6224,7 +6422,7 @@ select,
             });
             this.schedule = Array.from(mapById.values());
           }
-          localStorage.setItem(STORAGE_KEYS.SCHEDULE, JSON.stringify(this.schedule));
+          this.saveAppData('SCHEDULE', this.schedule);
           restoredItemsSummary.push(`${manifest.schedule.length} Bell Event(s)`);
         }
 
@@ -6238,7 +6436,7 @@ select,
               if (!existingTexts.has(t.text)) this.templates.push(t);
             });
           }
-          localStorage.setItem(STORAGE_KEYS.TEMPLATES, JSON.stringify(this.templates));
+          this.saveAppData('TEMPLATES', this.templates);
           restoredItemsSummary.push(`${manifest.templates.length} Template(s)`);
         }
 
@@ -6247,13 +6445,13 @@ select,
           if (manifest.brandingMeta.schoolLogo && filesMap[manifest.brandingMeta.schoolLogo.zipFile]) {
             const bytes = filesMap[manifest.brandingMeta.schoolLogo.zipFile];
             const blob = new Blob([bytes], { type: manifest.brandingMeta.schoolLogo.type || 'image/png' });
-            await this.db.saveAsset('schoolLogo', { blob, type: blob.type });
+            await this.db.saveAsset(this.assetKey('schoolLogo'), { blob, type: blob.type });
             restoredItemsSummary.push('School Logo');
           }
           if (manifest.brandingMeta.kioskWallpaper && filesMap[manifest.brandingMeta.kioskWallpaper.zipFile]) {
             const bytes = filesMap[manifest.brandingMeta.kioskWallpaper.zipFile];
             const blob = new Blob([bytes], { type: manifest.brandingMeta.kioskWallpaper.type || 'image/jpeg' });
-            await this.db.saveAsset('kioskWallpaper', { blob, type: blob.type });
+            await this.db.saveAsset(this.assetKey('kioskWallpaper'), { blob, type: blob.type });
             restoredItemsSummary.push('Kiosk Wallpaper');
           }
           await this.restoreBrandingAssetsFromDB();
@@ -6264,29 +6462,62 @@ select,
           if (policy === 'replace') {
             const oldTracks = await this.db.getAllTracks();
             for (const ot of oldTracks) {
-              await this.db.deleteTrack(ot.id);
+              if (!(ot.sharedDefault || ot.isDefaultAudio || ot.isDefaultAnthem)) {
+                await this.db.deleteTrack(ot.id);
+              }
             }
           }
-          const currentTracks = await this.db.getAllTracks();
+          // Read the raw shared store so hidden defaults and existing cross-school defaults
+          // are not accidentally duplicated when restoring an older backup.
+          const currentTracks = await this.db.getAllTracksRaw();
           let restoredAudioCount = 0;
 
           for (const meta of manifest.audioMetaList) {
             const binBytes = filesMap[meta.zipFile];
             if (!binBytes) continue;
-            // Avoid accidental duplicate records by checking ID or identical title+size
-            const duplicate = currentTracks.find(t =>
-              t.id === meta.id || (t.title === meta.title && t.size === meta.size)
+
+            const catalogBell = DEFAULT_BELL_AUDIO_CATALOG.find(item =>
+              item.id === meta.id || (meta.sourceUrl && item.url === meta.sourceUrl)
+            );
+            const catalogAnthem = DEFAULT_ANTHEM_AUDIO_CATALOG.find(item =>
+              item.id === meta.id || (meta.sourceUrl && item.url === meta.sourceUrl)
+            );
+            const existingByIdentity = currentTracks.find(track =>
+              track.id === meta.id ||
+              (!!meta.sourceUrl && track.sourceUrl === meta.sourceUrl)
+            );
+            const existingDefault = existingByIdentity && (
+              existingByIdentity.sharedDefault || existingByIdentity.isDefaultAudio || existingByIdentity.isDefaultAnthem
+            ) ? existingByIdentity : null;
+            const isDefaultBell = !!meta.isDefaultAudio || !!catalogBell || !!existingDefault?.isDefaultAudio;
+            const isDefaultAnthem = !!meta.isDefaultAnthem || !!catalogAnthem || !!existingDefault?.isDefaultAnthem;
+            const sharedDefault = !!meta.sharedDefault || isDefaultBell || isDefaultAnthem || !!existingDefault?.sharedDefault;
+
+            // Keep a matching existing ID, otherwise use the backup ID. For custom tracks,
+            // restore ownership to the currently authenticated school, not another username.
+            const duplicate = existingByIdentity || currentTracks.find(track =>
+              !sharedDefault && track.ownerUsername === this.username &&
+              track.title === meta.title && track.size === meta.size
             );
             const targetId = duplicate ? duplicate.id : meta.id;
             const audioBlob = new Blob([binBytes], { type: meta.type || 'audio/mpeg' });
+            const defaultPresetKey = meta.defaultPresetKey ||
+              catalogBell?.presetKey || catalogAnthem?.presetKey ||
+              existingDefault?.defaultPresetKey || '';
+
             await this.db.saveTrack({
               id: targetId,
               title: meta.title,
               category: normalizeCategory(meta.category),
               size: audioBlob.size,
               type: audioBlob.type,
-              sourceUrl: meta.sourceUrl || '',
+              sourceUrl: meta.sourceUrl || catalogBell?.url || catalogAnthem?.url || '',
               duration: meta.duration || 0,
+              ownerUsername: sharedDefault ? '' : this.username,
+              sharedDefault,
+              isDefaultAudio: isDefaultBell,
+              isDefaultAnthem,
+              defaultPresetKey,
               createdAt: meta.createdAt || Date.now(),
               blob: audioBlob
             });
@@ -6298,7 +6529,7 @@ select,
         // 6. Logs
         if (document.getElementById('chkRestoreLogs').checked && Array.isArray(manifest.logs)) {
           this.logs = policy === 'replace' ? manifest.logs.slice(0, 150) : [...manifest.logs, ...this.logs].slice(0, 150);
-          localStorage.setItem(STORAGE_KEYS.LOGS, JSON.stringify(this.logs));
+          this.saveAppData('LOGS', this.logs);
           restoredItemsSummary.push('Event Logs');
         }
 
@@ -6510,12 +6741,20 @@ select,
       const handleRestoreDefaultAudio = () => {
         this.showConfirmDialog(
           'Restore Default Bell Audio Files',
-          'Re-download and restore all 10 default school bell MP3 files (1st–8th Period, Tiffin, and School Start/End) into IndexedDB for offline use?',
+          `Re-download and restore all ${DEFAULT_BELL_AUDIO_CATALOG.length} JSON-configured default school bell MP3 files into IndexedDB for offline use?`,
           async () => {
+            const allDefaultKeys = [
+              ...DEFAULT_BELL_AUDIO_CATALOG.map(item => item.presetKey),
+              ...DEFAULT_ANTHEM_AUDIO_CATALOG.map(item => item.presetKey || `default_${item.id}`)
+            ];
+            allDefaultKeys.forEach(key => this.deletedDefaultKeys.delete(key));
+            this.db.setHiddenDefaultKeys(Array.from(this.deletedDefaultKeys));
+            await this.saveDeletedDefaultAudioKeys();
             await this.initializeDefaultBellAudioLibrary(true);
+            await this.initializeDefaultAnthemAudio(true);
           },
           'btn-primary',
-          'Restore All 10 Default Files'
+          `Restore All ${DEFAULT_BELL_AUDIO_CATALOG.length + DEFAULT_ANTHEM_AUDIO_CATALOG.length} Default Files`
         );
       };
       document.getElementById('btnDashRestoreDefaults')?.addEventListener('click', handleRestoreDefaultAudio);
@@ -6560,6 +6799,11 @@ select,
       };
       document.getElementById('btnEmergencyStopAll').addEventListener('click', handleEmergencyStop);
       document.getElementById('btnTopEmergencyStop')?.addEventListener('click', handleEmergencyStop);
+      document.getElementById('btnLogout')?.addEventListener('click', () => {
+        if (window.confirm('Are you sure you want to log out? You must enter your Username and PIN again to access the system.')) {
+          if (typeof window.logoutSchoolBellUser === 'function') window.logoutSchoolBellUser();
+        }
+      });
 
       // Fullscreen Kiosk Mode, automatic inactivity launch & authorized exit shortcuts
       const kioskOverlay = document.getElementById('fullscreenKioskOverlay');
@@ -6624,7 +6868,7 @@ select,
         const pitch = parseFloat(document.getElementById('ttsPitchSlider').value) || 1.0;
         const volume = parseFloat(document.getElementById('ttsVolumeSlider').value) || 1.0;
         const sampleText = document.getElementById('ttsInputText').value.trim() ||
-          (lang === 'en-US' ? 'Attention please, this is a voice announcement test from Shree Dedhgaun Secondary School.' : 'नमस्ते, श्री डेढगाउँ माध्यमिक विद्यालयको स्वचालित उद्घोषण प्रणालीमा स्वागत छ।');
+          (lang === 'en-US' ? `Attention please, this is a voice announcement test from ${this.settings.schoolNameEn || this.username}.` : `नमस्ते, ${this.settings.schoolNameNp || this.username} को स्वचालित उद्घोषण प्रणालीमा स्वागत छ।`);
         await this.speech.speak(sampleText, { lang, voiceURI, rate, pitch, volume });
       });
 
@@ -6675,8 +6919,8 @@ select,
         const pitch = parseFloat(document.getElementById('cfgDefaultSpeechPitch').value) || 1.0;
         const volume = parseFloat(document.getElementById('cfgDefaultSpeechVol').value) || 1.0;
         const sample = lang === 'en-US'
-          ? 'This is the default English announcement voice for Shree Dedhgaun Secondary School.'
-          : 'नमस्ते, यो श्री डेढगाउँ माध्यमिक विद्यालयको पूर्वनिर्धारित उद्घोषण आवाज हो।';
+          ? `This is the default English announcement voice for ${this.settings.schoolNameEn || this.username}.`
+          : `नमस्ते, यो ${this.settings.schoolNameNp || this.username} को पूर्वनिर्धारित उद्घोषण आवाज हो।`;
         await this.speech.speak(sample, { lang, voiceURI, rate, pitch, volume });
       });
 
@@ -6742,7 +6986,7 @@ select,
       document.getElementById('btnApplyLogoUpload')?.addEventListener('click', async () => {
         if (!this.pendingLogoFile) return;
         try {
-          await this.db.saveAsset('schoolLogo', { blob: this.pendingLogoFile, type: this.pendingLogoFile.type });
+          await this.db.saveAsset(this.assetKey('schoolLogo'), { blob: this.pendingLogoFile, type: this.pendingLogoFile.type });
           this.setLogoDisplayFromBlob(this.pendingLogoFile);
           this.pendingLogoFile = null;
           document.getElementById('btnApplyLogoUpload').disabled = true;
@@ -6756,7 +7000,7 @@ select,
 
       document.getElementById('btnRemoveSchoolLogo')?.addEventListener('click', () => {
         this.showConfirmDialog('Remove School Logo', 'Remove the uploaded school logo and revert to school initials?', async () => {
-          await this.db.deleteAsset('schoolLogo');
+          await this.db.deleteAsset(this.assetKey('schoolLogo'));
           this.clearLogoDisplayToInitials();
           this.showToast('School logo removed; displaying initials.');
         }, 'btn-danger', 'Remove Logo');
@@ -6797,7 +7041,7 @@ select,
       document.getElementById('btnApplyWallpaperUpload')?.addEventListener('click', async () => {
         if (!this.pendingWallpaperFile) return;
         try {
-          await this.db.saveAsset('kioskWallpaper', { blob: this.pendingWallpaperFile, type: this.pendingWallpaperFile.type });
+          await this.db.saveAsset(this.assetKey('kioskWallpaper'), { blob: this.pendingWallpaperFile, type: this.pendingWallpaperFile.type });
           this.setWallpaperDisplayFromBlob(this.pendingWallpaperFile);
           this.pendingWallpaperFile = null;
           document.getElementById('btnApplyWallpaperUpload').disabled = true;
@@ -6811,7 +7055,7 @@ select,
 
       document.getElementById('btnRemoveKioskWallpaper')?.addEventListener('click', () => {
         this.showConfirmDialog('Remove Kiosk Wallpaper', 'Remove custom wallpaper and use solid background color?', async () => {
-          await this.db.deleteAsset('kioskWallpaper');
+          await this.db.deleteAsset(this.assetKey('kioskWallpaper'));
           this.clearWallpaperDisplay();
           this.showToast('Kiosk wallpaper removed.');
         }, 'btn-danger', 'Remove Wallpaper');
@@ -6898,9 +7142,6 @@ select,
       // Save All Settings Handler
       const handleSaveAllSettings = () => {
         this.saveSettings({
-          schoolNameEn: document.getElementById('cfgSchoolNameEn').value.trim() || DEFAULT_SETTINGS.schoolNameEn,
-          schoolNameNp: document.getElementById('cfgSchoolNameNp').value.trim() || DEFAULT_SETTINGS.schoolNameNp,
-          address: document.getElementById('cfgSchoolAddress').value.trim() || DEFAULT_SETTINGS.address,
           defaultSound: document.getElementById('cfgDefaultSound').value,
           ringDurationMs: Math.max(50, parseInt(document.getElementById('cfgDefaultRingDuration').value, 10) || 3000),
           ringIntervalMs: Math.max(50, parseInt(document.getElementById('cfgDefaultInterval').value, 10) || 2000),
@@ -6931,17 +7172,7 @@ select,
       document.getElementById('btnSaveAllSettingsTop')?.addEventListener('click', handleSaveAllSettings);
 
       // Section-Level Reset Buttons in Settings
-      document.getElementById('btnResetSectionBranding')?.addEventListener('click', () => {
-        this.showConfirmDialog('Reset Institutional Branding', 'Reset school names, address, and remove uploaded logo?', async () => {
-          await this.db.deleteAsset('schoolLogo');
-          this.clearLogoDisplayToInitials();
-          this.saveSettings({
-            schoolNameEn: DEFAULT_SETTINGS.schoolNameEn,
-            schoolNameNp: DEFAULT_SETTINGS.schoolNameNp,
-            address: DEFAULT_SETTINGS.address
-          });
-        }, 'btn-warning', 'Reset Branding');
-      });
+      // School name/address are locked and must be changed only in user_1.json.
 
       document.getElementById('btnResetSectionTiming')?.addEventListener('click', () => {
         this.saveSettings({
@@ -6965,7 +7196,7 @@ select,
 
       document.getElementById('btnResetSectionKiosk')?.addEventListener('click', () => {
         this.showConfirmDialog('Reset Kiosk Configuration', 'Reset Kiosk display settings and remove custom wallpaper?', async () => {
-          await this.db.deleteAsset('kioskWallpaper');
+          await this.db.deleteAsset(this.assetKey('kioskWallpaper'));
           this.clearWallpaperDisplay();
           this.saveSettings({
             kioskBgFit: DEFAULT_SETTINGS.kioskBgFit,
@@ -6991,7 +7222,7 @@ select,
       document.getElementById('btnFactoryResetSystem').addEventListener('click', () => {
         this.showConfirmDialog(
           'Factory Reset Entire System',
-          'DANGER: This will permanently erase all settings, bell schedules, templates, logs, uploaded audio tracks, school logo, and kiosk wallpaper. Continue?',
+          'DANGER: This will permanently erase all schools’ saved settings, bell schedules, templates, logs, audio tracks, logos and kiosk wallpapers in this browser. Continue?',
           async () => {
             this.scheduler.stop();
             localStorage.clear();
@@ -7046,14 +7277,15 @@ select,
             const allTracks = await this.db.getAllTracks();
             for (const id of Array.from(this.selectedGalleryIds)) {
               const trk = allTracks.find(t => t.id === id);
-              if (trk && (trk.defaultPresetKey || trk.isDefaultAudio)) {
+              if (trk && (trk.sharedDefault || trk.isDefaultAudio || trk.isDefaultAnthem || trk.defaultPresetKey)) {
                 const key = trk.defaultPresetKey || DEFAULT_BELL_AUDIO_CATALOG.find(c => c.id === trk.id)?.presetKey;
                 if (key) {
                   this.deletedDefaultKeys.add(key);
-                  this.defaultAudioStatusMap[key] = { state: 'Deleted', progress: 0, size: 0, error: 'Manually deleted by user' };
+                  this.defaultAudioStatusMap[key] = { state: 'Deleted', progress: 0, size: 0, error: 'Hidden for this school' };
                 }
+              } else {
+                await this.db.deleteTrack(id);
               }
-              await this.db.deleteTrack(id);
             }
             await this.saveDeletedDefaultAudioKeys();
             this.selectedGalleryIds.clear();
@@ -7093,12 +7325,14 @@ select,
           const trackTitle = (files.length === 1 && customTitle) ? customTitle : (customTitle ? `${customTitle} (${i + 1})` : cleanFileName);
 
           const track = {
-            id: `trk_${Date.now()}_${i}`,
+            id: `trk_${this.username}_${Date.now()}_${i}`,
             title: trackTitle,
             category,
             size: file.size,
             type: file.type || 'audio/mpeg',
             duration,
+            ownerUsername: this.username,
+            sharedDefault: false,
             createdAt: Date.now() + i,
             blob: file
           };
@@ -7320,15 +7554,16 @@ select,
       this.showConfirmDialog('Delete Audio Track', 'Delete this audio track from your IndexedDB school library? (If this is a default bell audio file, it will stay deleted until you click "Restore Default Audio".)', async () => {
         const allTracks = await this.db.getAllTracks();
         const trk = allTracks.find(t => t.id === id);
-        if (trk && (trk.defaultPresetKey || trk.isDefaultAudio)) {
+        if (trk && (trk.sharedDefault || trk.isDefaultAudio || trk.isDefaultAnthem || trk.defaultPresetKey)) {
           const key = trk.defaultPresetKey || DEFAULT_BELL_AUDIO_CATALOG.find(c => c.id === trk.id)?.presetKey;
           if (key) {
             this.deletedDefaultKeys.add(key);
             await this.saveDeletedDefaultAudioKeys();
-            this.defaultAudioStatusMap[key] = { state: 'Deleted', progress: 0, size: 0, error: 'Manually deleted by user' };
+            this.defaultAudioStatusMap[key] = { state: 'Deleted', progress: 0, size: 0, error: 'Hidden for this school' };
           }
+        } else {
+          await this.db.deleteTrack(id);
         }
-        await this.db.deleteTrack(id);
         this.selectedGalleryIds.delete(id);
         this.renderDefaultAudioStatusUI();
         await this.renderAudioGallery();
@@ -7339,7 +7574,7 @@ select,
     exportScheduleJSON() {
       const blob = new Blob([JSON.stringify(this.schedule, null, 2)], { type: 'application/json' });
       const dateStr = this.calendar.getKathmanduNow().isoDate;
-      this.triggerDownload(blob, `shree_dedhgaun_schedule_${dateStr}.json`);
+      this.triggerDownload(blob, `school_bell_schedule_${dateStr}.json`);
     }
 
     exportScheduleCSV() {
@@ -7360,7 +7595,7 @@ select,
       const csvContent = '\uFEFF' + [headers.join(','), ...rows.map(r => r.join(','))].join('\n');
       const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
       const dateStr = this.calendar.getKathmanduNow().isoDate;
-      this.triggerDownload(blob, `shree_dedhgaun_schedule_${dateStr}.csv`);
+      this.triggerDownload(blob, `school_bell_schedule_${dateStr}.csv`);
     }
 
     triggerDownload(blob, filename) {
@@ -7393,11 +7628,30 @@ select,
     }
   }
 
-  // Initialize App on Document Load
-  window.addEventListener('DOMContentLoaded', () => {
-    window.app = new AppController();
-    window.app.init();
-  });
+  // Called by the PIN gate only after the JSON user record has been validated.
+  window.startSchoolBellApp = async function (userProfile, jsonDatabase) {
+    window.__schoolBellUserDatabase = jsonDatabase || window.__schoolBellUserDatabase || null;
+    const catalog = Array.isArray(jsonDatabase?.global?.defaultAudioCatalog)
+      ? jsonDatabase.global.defaultAudioCatalog
+      : (Array.isArray(jsonDatabase?.defaultAudioCatalog) ? jsonDatabase.defaultAudioCatalog : []);
+
+    const validCatalog = catalog.filter(item => item && item.enabled !== false &&
+      typeof item.id === 'string' && typeof item.url === 'string' &&
+      /^https?:\/\//i.test(item.url) && typeof item.title === 'string');
+
+    DEFAULT_BELL_AUDIO_CATALOG = validCatalog.filter(item =>
+      String(item.kind || item.type || 'bell').toLowerCase() !== 'anthem' && !!item.presetKey);
+    DEFAULT_ANTHEM_AUDIO_CATALOG = validCatalog.filter(item =>
+      String(item.kind || item.type || '').toLowerCase() === 'anthem');
+
+    window.app = new AppController(userProfile);
+    const configuredKeys = [
+      ...DEFAULT_BELL_AUDIO_CATALOG.map(item => item.presetKey),
+      ...DEFAULT_ANTHEM_AUDIO_CATALOG.map(item => item.presetKey || `default_${item.id}`)
+    ];
+    window.app.db.setConfiguredDefaultKeys(configuredKeys);
+    await window.app.init();
+  };
 
 })();
 // Disable Right Click
@@ -7424,8 +7678,21 @@ document.addEventListener('keydown', function(e) {
   
 /*
  * USER PIN GATE + RENEWAL / EXPIRY MANAGEMENT
- * JSON FILE: user_1.json
- * LOGIN SESSION: 8 HOURS
+ * JSON FILE: user_1.json (legacy array and schemaVersion object supported)
+ * LOGIN SESSION: 8 HOURS; explicit Logout immediately removes the session.
+ *
+ * USER VALIDITY RULES:
+ * 1. Status must be exactly Active (case-insensitive). Suspended, Inactive, Disabled and every other status are blocked.
+ * 2. ValidFrom, when supplied, must be a valid YYYY-MM-DD date and must not be in the future.
+ * 3. RenewalPeriod=Unlimited permits login without an expiry date.
+ * 4. For dated plans, RenewDate + RenewalPeriod determines the expiry date unless a manual
+ *    ExpiryDate is supplied as the only validity field. Login is blocked after expiry.
+ * 5. Legacy JSON array records remain readable. Missing Status is treated as Active and a
+ *    record with no renewal/expiry fields remains Unlimited for backwards compatibility.
+ * 6. SchoolNameEn, SchoolNameNp, SchoolAddress/Address are read from the matching JSON user;
+ *    settings and old backup files cannot override that identity.
+ * 7. global.defaultAudioCatalog is common to every school user. Enabled audio URLs are
+ *    downloaded automatically and the resulting audio Blobs are stored in shared IndexedDB.
  */
 
 (function () {
@@ -7433,6 +7700,7 @@ document.addEventListener('keydown', function(e) {
 
     const USER_FILE = "user_1.json";
     const AUTH_KEY = "html_user_pin_gate_auth";
+    const APP_DATA_DB_NAME = "NepalSchoolBellAudioDB";
     const REMINDER_CLOSED_KEY = AUTH_KEY + "_reminder_closed_for";
 
     const SESSION_MS = 8 * 60 * 60 * 1000;
@@ -7584,6 +7852,30 @@ document.addEventListener('keydown', function(e) {
     }
 
     // ==========================================
+    // USER STATUS / VALID-FROM / SUBSCRIPTION VALIDATION
+    // ==========================================
+
+    function validateUserValidity(user) {
+        const rawStatus = String(user.Status || "Active").trim();
+        const status = rawStatus.toLowerCase();
+        const allowed = ["active"];
+
+        if (!allowed.includes(status)) {
+            return { error: `यो User account Active छैन। हालको Status: ${rawStatus || "Not Set"}. कृपया Admin सँग सम्पर्क गर्नुहोस्।` };
+        }
+
+        if (user.ValidFrom) {
+            const validFrom = parseDate(String(user.ValidFrom));
+            if (!validFrom) return { error: "ValidFrom लाई YYYY-MM-DD ढाँचामा राख्नुहोस्।" };
+            if (todayLocal().getTime() < validFrom.getTime()) {
+                return { error: `तपाईंको User validity ${dateLabel(validFrom)} देखि सुरु हुन्छ। त्यसअघि Login गर्न मिल्दैन।` };
+            }
+        }
+
+        return getSubscription(user);
+    }
+
+    // ==========================================
     // SUBSCRIPTION CALCULATION
     // ==========================================
 
@@ -7695,43 +7987,51 @@ document.addEventListener('keydown', function(e) {
     // LOAD JSON DATABASE
     // ==========================================
 
-    async function loadUsers() {
-
+    async function loadUserDatabase() {
         if (location.protocol === "file:") {
-
-            throw new Error(
-                "HTML लाई file:// बाट होइन, local server वा hosting बाट खोल्नुहोस्।"
-            );
+            throw new Error("HTML लाई file:// बाट होइन, local server वा hosting बाट खोल्नुहोस्।");
         }
 
-        const response = await fetch(USER_FILE, {
-            cache: "no-store"
-        });
-
-        if (!response.ok) {
-            throw new Error(
-                `JSON फाइल पढ्न सकिएन: HTTP ${response.status}`
-            );
-        }
+        const response = await fetch(USER_FILE, { cache: "no-store" });
+        if (!response.ok) throw new Error(`JSON फाइल पढ्न सकिएन: HTTP ${response.status}`);
 
         const data = await response.json();
+        let users;
+        let globalConfig = {};
 
-        // Supports single JSON object and JSON array.
-
-        const users = Array.isArray(data) ? data : [data];
-
-        if (
-            !users.length ||
-            users.some(u =>
-                !u ||
-                typeof u !== "object" ||
-                Array.isArray(u)
-            )
-        ) {
-            throw new Error("JSON संरचना मिलेन।");
+        // Backward compatibility: the original file is a JSON array of user records.
+        if (Array.isArray(data)) {
+            users = data;
+        } else if (data && typeof data === "object") {
+            users = Array.isArray(data.users) ? data.users :
+                    (Array.isArray(data.Users) ? data.Users : null);
+            globalConfig = data.global && typeof data.global === "object" ? data.global : {};
+            if (!globalConfig.defaultAudioCatalog && Array.isArray(data.defaultAudioCatalog)) {
+                globalConfig.defaultAudioCatalog = data.defaultAudioCatalog;
+            }
         }
 
-        return users;
+        if (!Array.isArray(users) || !users.length || users.some(u =>
+            !u || typeof u !== "object" || Array.isArray(u))) {
+            throw new Error("JSON संरचना मिलेन। पुरानो JSON array वा नयाँ { schemaVersion, global, users } ढाँचा प्रयोग गर्नुहोस्।");
+        }
+
+        const usernames = new Set();
+        users.forEach(user => {
+            const username = String(user.Username || "").trim();
+            if (!username) throw new Error("प्रत्येक User record मा Username अनिवार्य छ।");
+            const normalized = username.toLowerCase();
+            if (usernames.has(normalized)) throw new Error(`Duplicate Username भेटियो: ${username}`);
+            usernames.add(normalized);
+        });
+
+        return { raw: data, users, global: globalConfig, schemaVersion: data.schemaVersion || 1 };
+    }
+
+    async function loadUsers() {
+        const database = await loadUserDatabase();
+        window.__schoolBellUserDatabase = database;
+        return database.users;
     }
 
     function findUser(users, username, pin) {
@@ -8255,20 +8555,31 @@ document.addEventListener('keydown', function(e) {
         return session;
     }
 
-    function unlock(user, subscription, sessionTime) {
-
-        if (overlay) {
-            overlay.remove();
+    async function unlock(user, subscription, sessionTime, database) {
+        // App scheduler and controls are not initialized until a valid login succeeds.
+        try {
+            const db = database || window.__schoolBellUserDatabase || await loadUserDatabase();
+            if (typeof window.startSchoolBellApp !== "function") {
+                throw new Error("Application startup module is not available.");
+            }
+            await window.startSchoolBellApp(user, db);
+        } catch (err) {
+            try { localStorage.removeItem(AUTH_KEY); } catch (e) {}
+            throw err;
         }
 
+        if (overlay) overlay.remove();
         const style = document.getElementById("userPinGateStyles");
+        if (style) style.remove();
 
-        if (style) {
-            style.remove();
-        }
+        // Keep a trusted JSON database snapshot for the current login session only.
+        window.__schoolBellAuthenticatedUser = {
+            Username: user.Username,
+            ID: user.ID || "",
+            verifiedAt: sessionTime
+        };
 
         showReminder(subscription, sessionTime);
-
         monitorExpiry(subscription);
     }
 
@@ -8340,9 +8651,9 @@ document.addEventListener('keydown', function(e) {
 
         try {
 
-            const users = await loadUsers();
-
-            const user = findUser(users, username, pin);
+            const database = await loadUserDatabase();
+            window.__schoolBellUserDatabase = database;
+            const user = findUser(database.users, username, pin);
 
             if (!user) {
 
@@ -8360,14 +8671,14 @@ document.addEventListener('keydown', function(e) {
 
             // Check subscription
 
-            const subscription = getSubscription(user);
+            const subscription = validateUserValidity(user);
 
             if (subscription.error) {
 
                 setMessage(
                     subscription.error,
                     "error",
-                    false
+                    true
                 );
 
                 return;
@@ -8401,18 +8712,19 @@ document.addEventListener('keydown', function(e) {
                 false
             );
 
-            unlock(
+            await unlock(
                 user,
                 subscription,
-                session.verifiedAt
+                session.verifiedAt,
+                database
             );
 
         } catch (error) {
 
-            console.error("Authentication error:", error);
+            console.error("Authentication / application startup error:", error);
 
             setMessage(
-                "Database जाँच गर्न सकिएन: " + error.message,
+                "Login वा प्रणाली सुरु गर्न सकिएन: " + error.message,
                 "error",
                 false
             );
@@ -8434,122 +8746,74 @@ document.addEventListener('keydown', function(e) {
     // ==========================================
 
     async function start() {
-
         addStyles();
-
         let session = null;
 
         try {
-
-            session = JSON.parse(
-                localStorage.getItem(AUTH_KEY) || "null"
-            );
-
-            if (
-                !session ||
-                typeof session.username !== "string" ||
-                !Number.isFinite(session.verifiedAt) ||
-                Date.now() < session.verifiedAt ||
-                Date.now() - session.verifiedAt >= SESSION_MS
-            ) {
-
+            session = JSON.parse(localStorage.getItem(AUTH_KEY) || "null");
+            if (!session || typeof session.username !== "string" ||
+                !Number.isFinite(session.verifiedAt) || Date.now() < session.verifiedAt ||
+                Date.now() - session.verifiedAt >= SESSION_MS) {
                 session = null;
-
                 localStorage.removeItem(AUTH_KEY);
             }
-
-        } catch (e) {
-
-            session = null;
-        }
+        } catch (e) { session = null; }
 
         try {
-
-            const users = await loadUsers();
-
-            // Existing session
+            const database = await loadUserDatabase();
+            window.__schoolBellUserDatabase = database;
 
             if (session) {
-
-                const user = findUsername(
-                    users,
-                    session.username
-                );
-
+                const user = findUsername(database.users, session.username);
                 if (user) {
-
-                    const subscription = getSubscription(user);
-
-                    // Valid subscription
-
-                    if (
-                        !subscription.error &&
-                        (
-                            subscription.unlimited ||
-                            !subscription.expired
-                        )
-                    ) {
-
-                        unlock(
-                            user,
-                            subscription,
-                            session.verifiedAt
-                        );
-
-                        return;
+                    const subscription = validateUserValidity(user);
+                    if (!subscription.error && (subscription.unlimited || !subscription.expired)) {
+                        try {
+                            await unlock(user, subscription, session.verifiedAt, database);
+                            return;
+                        } catch (bootError) {
+                            showGate("Сिस्टम सुरु गर्न सकिएन: " + bootError.message, "error", false);
+                            return;
+                        }
                     }
 
-                    try {
-                        localStorage.removeItem(AUTH_KEY);
-                    } catch (e) {}
-
-                    // Expired subscription
-
-                    if (subscription.expired) {
-
-                        showGate(
-                            `तपाईंको सदस्यताको म्याद ${dateLabel(subscription.expiry)} मा समाप्त भएको छ। कृपया renewal गर्नुहोस्।`,
-                            "error",
-                            true
-                        );
-
-                        return;
-                    }
-
+                    try { localStorage.removeItem(AUTH_KEY); } catch (e) {}
                     if (subscription.error) {
-
-                        showGate(
-                            subscription.error,
-                            "error",
-                            false
-                        );
-
+                        showGate(subscription.error, "error", true);
+                        return;
+                    }
+                    if (subscription.expired) {
+                        showGate(`तपाईंको सदस्यताको म्याद ${dateLabel(subscription.expiry)} मा समाप्त भएको छ। कृपया renewal गर्नुहोस्।`, "error", true);
                         return;
                     }
                 } else {
-
-                    try {
-                        localStorage.removeItem(AUTH_KEY);
-                    } catch (e) {}
+                    try { localStorage.removeItem(AUTH_KEY); } catch (e) {}
                 }
             }
-
-            // Show fresh login screen
-
             showGate();
-
         } catch (error) {
-
-            showGate(
-                "Database जाँच गर्न सकिएन: " + error.message,
-                "error",
-                false
-            );
+            showGate("Database जाँच गर्न सकिएन: " + error.message, "error", false);
         }
     }
 
-    // START SYSTEM
+    // Explicit Logout: invalidate this browser session before reloading the login gate.
+    window.logoutSchoolBellUser = function () {
+        try {
+            localStorage.removeItem(AUTH_KEY);
+            localStorage.removeItem(REMINDER_CLOSED_KEY);
+        } catch (e) {}
+        try {
+            if (window.app) {
+                window.app.scheduler?.pause?.();
+                window.app.audio?.stopAll?.();
+                window.app.speech?.stop?.();
+                window.app.stopGalleryPlayer?.();
+            }
+        } catch (e) {}
+        window.location.reload();
+    };
 
+    // START SYSTEM
     start();
 
 })();
