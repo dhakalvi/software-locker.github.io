@@ -169,6 +169,24 @@
       "Status": "Inactive",
       "CreatedAt": "2026-10-01 08:30:00",
       "UpdatedAt": "2026-11-13 20:36:27"
-    }
+    },
+    {
+                "ID": "USR-0004",
+                "Username": "abc",
+                "Pin": "1234",
+                "Email": "examdepart27@gmail.com",
+                "Phone": "9867026254",
+                "Address": "Baudikali-1",
+                "SchoolNameEn": "Dharmatma Ma Vi",
+                "SchoolNameNp": "धर्मात्मा मा.वि.",
+                "SchoolAddress": "Baudikali-1",
+                "RenewDate": "2026-12-10",
+                "ValidFrom": "2026-12-30",
+                "RenewalPeriod": "Unlimited",
+                "ExpiryDate": null,
+                "Status": "Active",
+                "CreatedAt": "2026-12-10 07:06:28",
+                "UpdatedAt": "2026-12-10 07:06:28"
+            }
   ]
 }
