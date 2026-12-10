@@ -1,194 +1,174 @@
-[
-  {
-    "schemaVersion": 2,
-    "global": {
-      "defaultAudioCatalog": [
-        {
-          "id": "default_bell_1st",
-          "presetKey": "default_1st_period",
-          "kind": "bell",
-          "enabled": true,
-          "title": "First Period Bell",
-          "category": "School Bell Recording",
-          "url": "https://raw.githubusercontent.com/dhakalvi/result.github.io/refs/heads/main/1st.mp3",
-          "fileName": "1st.mp3"
-        },
-        {
-          "id": "default_bell_2nd",
-          "presetKey": "default_2nd_period",
-          "kind": "bell",
-          "enabled": true,
-          "title": "Second Period Bell",
-          "category": "School Bell Recording",
-          "url": "https://raw.githubusercontent.com/dhakalvi/result.github.io/refs/heads/main/2nd.mp3",
-          "fileName": "2nd.mp3"
-        },
-        {
-          "id": "default_bell_3rd",
-          "presetKey": "default_3rd_period",
-          "kind": "bell",
-          "enabled": true,
-          "title": "Third Period Bell",
-          "category": "School Bell Recording",
-          "url": "https://raw.githubusercontent.com/dhakalvi/result.github.io/refs/heads/main/3rd.mp3",
-          "fileName": "3rd.mp3"
-        },
-        {
-          "id": "default_bell_4th",
-          "presetKey": "default_4th_period",
-          "kind": "bell",
-          "enabled": true,
-          "title": "Fourth Period Bell",
-          "category": "School Bell Recording",
-          "url": "https://raw.githubusercontent.com/dhakalvi/result.github.io/refs/heads/main/4th.mp3",
-          "fileName": "4th.mp3"
-        },
-        {
-          "id": "default_bell_5th",
-          "presetKey": "default_5th_period",
-          "kind": "bell",
-          "enabled": true,
-          "title": "Fifth Period Bell",
-          "category": "School Bell Recording",
-          "url": "https://raw.githubusercontent.com/dhakalvi/result.github.io/refs/heads/main/5th.mp3",
-          "fileName": "5th.mp3"
-        },
-        {
-          "id": "default_bell_6th",
-          "presetKey": "default_6th_period",
-          "kind": "bell",
-          "enabled": true,
-          "title": "Sixth Period Bell",
-          "category": "School Bell Recording",
-          "url": "https://raw.githubusercontent.com/dhakalvi/result.github.io/refs/heads/main/6th.mp3",
-          "fileName": "6th.mp3"
-        },
-        {
-          "id": "default_bell_7th",
-          "presetKey": "default_7th_period",
-          "kind": "bell",
-          "enabled": true,
-          "title": "Seventh Period Bell",
-          "category": "School Bell Recording",
-          "url": "https://raw.githubusercontent.com/dhakalvi/result.github.io/refs/heads/main/7th.mp3",
-          "fileName": "7th.mp3"
-        },
-        {
-          "id": "default_bell_8th",
-          "presetKey": "default_8th_period",
-          "kind": "bell",
-          "enabled": true,
-          "title": "Eighth Period Bell",
-          "category": "School Bell Recording",
-          "url": "https://raw.githubusercontent.com/dhakalvi/result.github.io/refs/heads/main/8th.mp3",
-          "fileName": "8th.mp3"
-        },
-        {
-          "id": "default_bell_tiffin",
-          "presetKey": "default_tiffin",
-          "kind": "bell",
-          "enabled": true,
-          "title": "Mini or Full Tiffin Bell",
-          "category": "School Bell Recording",
-          "url": "https://raw.githubusercontent.com/dhakalvi/result.github.io/refs/heads/main/tiffin-min%20itiffin.mp3",
-          "fileName": "tiffin-min itiffin.mp3"
-        },
-        {
-          "id": "default_bell_start_end",
-          "presetKey": "default_start_end",
-          "kind": "bell",
-          "enabled": true,
-          "title": "School Start or End Bell",
-          "category": "School Bell Recording",
-          "url": "https://raw.githubusercontent.com/dhakalvi/result.github.io/refs/heads/main/Start-End.mp3",
-          "fileName": "Start-End.mp3"
-        },
-        {
-          "id": "default_nepal_national_anthem",
-          "presetKey": "default_nepal_national_anthem",
-          "kind": "anthem",
-          "enabled": true,
-          "title": "सयौं थुँगा फूलका | Sayaun Thunga Phool Ka | National Anthem of Nepal",
-          "category": "National Anthem",
-          "url": "https://github.com/dhakalvi/result.github.io/raw/refs/heads/main/National%20Anthem.mp3",
-          "fileName": "National Anthem.mp3",
-          "referenceUrl": "https://www.youtube.com/watch?v=zCeA5AbqMz0"
-        }
-      ]
-    },
-    "users": [
+{
+  "schemaVersion": 2,
+  "global": {
+    "defaultAudioCatalog": [
       {
-        "ID": "USR-0001",
-        "Username": "sdss",
-        "Pin": "4831",
-        "Email": "dedhgaunmavi@gmail.com",
-        "Phone": "9867026254",
-        "Address": "Baudikali",
-        "SchoolNameEn": "Shree Dedhgaun Secondary School",
-        "SchoolNameNp": "श्री डेढगाउँ माध्यमिक विद्यालय",
-        "SchoolAddress": "Baudikali-2, Nawalparasi (East), Nepal",
-        "RenewDate": "2026-11-13",
-        "ValidFrom": "2026-11-13",
-        "RenewalPeriod": "Unlimited",
-        "ExpiryDate": null,
-        "Status": "Active",
-        "CreatedAt": "2026-11-13 09:00:00",
-        "UpdatedAt": "2026-11-13 20:03:57"
+        "id": "default_bell_1st",
+        "presetKey": "default_1st_period",
+        "kind": "bell",
+        "enabled": true,
+        "title": "First Period Bell",
+        "category": "School Bell Recording",
+        "url": "https://raw.githubusercontent.com/dhakalvi/result.github.io/refs/heads/main/1st.mp3",
+        "fileName": "1st.mp3"
       },
       {
-        "ID": "USR-0002",
-        "Username": "pokhara_school",
-        "Pin": "1234",
-        "Email": "info@pokharaschool.edu.np",
-        "Phone": "9846012345",
-        "Address": "Pokhara-8, Gandaki",
-        "SchoolNameEn": "",
-        "SchoolNameNp": "",
-        "SchoolAddress": "",
-        "RenewDate": "2026-11-13",
-        "ValidFrom": "2026-11-21",
-        "RenewalPeriod": "3 Days",
-        "ExpiryDate": "2026-11-24",
-        "Status": "Suspended",
-        "CreatedAt": "2026-11-10 10:15:00",
-        "UpdatedAt": "2026-11-13 20:08:01"
+        "id": "default_bell_2nd",
+        "presetKey": "default_2nd_period",
+        "kind": "bell",
+        "enabled": true,
+        "title": "Second Period Bell",
+        "category": "School Bell Recording",
+        "url": "https://raw.githubusercontent.com/dhakalvi/result.github.io/refs/heads/main/2nd.mp3",
+        "fileName": "2nd.mp3"
       },
       {
-        "ID": "USR-0003",
-        "Username": "gandaki_pro",
-        "Pin": "1234",
-        "Email": "admin@gandakipro.com",
-        "Phone": "9856098765",
-        "Address": "Lakeside, Pokhara",
-        "SchoolNameEn": "",
-        "SchoolNameNp": "",
-        "SchoolAddress": "",
-        "RenewDate": "2026-10-01",
-        "ValidFrom": "2026-10-01",
-        "RenewalPeriod": "Unlimited",
-        "ExpiryDate": null,
-        "Status": "Inactive",
-        "CreatedAt": "2026-10-01 08:30:00",
-        "UpdatedAt": "2026-11-13 20:36:27"
+        "id": "default_bell_3rd",
+        "presetKey": "default_3rd_period",
+        "kind": "bell",
+        "enabled": true,
+        "title": "Third Period Bell",
+        "category": "School Bell Recording",
+        "url": "https://raw.githubusercontent.com/dhakalvi/result.github.io/refs/heads/main/3rd.mp3",
+        "fileName": "3rd.mp3"
       },
       {
-        "ID": "USR-0004",
-        "Username": "abc",
-        "Pin": "1234",
-        "Email": "examdepart27@gmail.com",
-        "Phone": "9867026254",
-        "Address": "Baudikali-1",
-        "SchoolNameEn": "Dharmatma Ma Vi",
-        "SchoolNameNp": "धर्मात्मा मा.वि.",
-        "SchoolAddress": "Baudikali-1",
-        "RenewDate": "2026-12-10",
-        "ValidFrom": "2026-12-30",
-        "RenewalPeriod": "Unlimited",
-        "ExpiryDate": null,
-        "Status": "Active",
-        "CreatedAt": "2026-12-10 07:06:28",
-        "UpdatedAt": "2026-12-10 07:06:28"
+        "id": "default_bell_4th",
+        "presetKey": "default_4th_period",
+        "kind": "bell",
+        "enabled": true,
+        "title": "Fourth Period Bell",
+        "category": "School Bell Recording",
+        "url": "https://raw.githubusercontent.com/dhakalvi/result.github.io/refs/heads/main/4th.mp3",
+        "fileName": "4th.mp3"
+      },
+      {
+        "id": "default_bell_5th",
+        "presetKey": "default_5th_period",
+        "kind": "bell",
+        "enabled": true,
+        "title": "Fifth Period Bell",
+        "category": "School Bell Recording",
+        "url": "https://raw.githubusercontent.com/dhakalvi/result.github.io/refs/heads/main/5th.mp3",
+        "fileName": "5th.mp3"
+      },
+      {
+        "id": "default_bell_6th",
+        "presetKey": "default_6th_period",
+        "kind": "bell",
+        "enabled": true,
+        "title": "Sixth Period Bell",
+        "category": "School Bell Recording",
+        "url": "https://raw.githubusercontent.com/dhakalvi/result.github.io/refs/heads/main/6th.mp3",
+        "fileName": "6th.mp3"
+      },
+      {
+        "id": "default_bell_7th",
+        "presetKey": "default_7th_period",
+        "kind": "bell",
+        "enabled": true,
+        "title": "Seventh Period Bell",
+        "category": "School Bell Recording",
+        "url": "https://raw.githubusercontent.com/dhakalvi/result.github.io/refs/heads/main/7th.mp3",
+        "fileName": "7th.mp3"
+      },
+      {
+        "id": "default_bell_8th",
+        "presetKey": "default_8th_period",
+        "kind": "bell",
+        "enabled": true,
+        "title": "Eighth Period Bell",
+        "category": "School Bell Recording",
+        "url": "https://raw.githubusercontent.com/dhakalvi/result.github.io/refs/heads/main/8th.mp3",
+        "fileName": "8th.mp3"
+      },
+      {
+        "id": "default_bell_tiffin",
+        "presetKey": "default_tiffin",
+        "kind": "bell",
+        "enabled": true,
+        "title": "Mini or Full Tiffin Bell",
+        "category": "School Bell Recording",
+        "url": "https://raw.githubusercontent.com/dhakalvi/result.github.io/refs/heads/main/tiffin-min%20itiffin.mp3",
+        "fileName": "tiffin-min itiffin.mp3"
+      },
+      {
+        "id": "default_bell_start_end",
+        "presetKey": "default_start_end",
+        "kind": "bell",
+        "enabled": true,
+        "title": "School Start or End Bell",
+        "category": "School Bell Recording",
+        "url": "https://raw.githubusercontent.com/dhakalvi/result.github.io/refs/heads/main/Start-End.mp3",
+        "fileName": "Start-End.mp3"
+      },
+      {
+        "id": "default_nepal_national_anthem",
+        "presetKey": "default_nepal_national_anthem",
+        "kind": "anthem",
+        "enabled": true,
+        "title": "सयौं थुँगा फूलका | Sayaun Thunga Phool Ka | National Anthem of Nepal",
+        "category": "National Anthem",
+        "url": "https://github.com/dhakalvi/result.github.io/raw/refs/heads/main/National%20Anthem.mp3",
+        "fileName": "National Anthem.mp3",
+        "referenceUrl": "https://www.youtube.com/watch?v=zCeA5AbqMz0"
       }
     ]
-  }
-]
+  },
+  "users": [
+    {
+      "ID": "USR-0001",
+      "Username": "sdss",
+      "Pin": "4831",
+      "Email": "dedhgaunmavi@gmail.com",
+      "Phone": "9867026254",
+      "Address": "Baudikali",
+      "SchoolNameEn": "Shree Dedhgaun Secondary School",
+      "SchoolNameNp": "श्री डेढगाउँ माध्यमिक विद्यालय",
+      "SchoolAddress": "Baudikali-2, Nawalparasi (East), Nepal",
+      "RenewDate": "2026-11-13",
+      "ValidFrom": "2026-11-13",
+      "RenewalPeriod": "Unlimited",
+      "ExpiryDate": null,
+      "Status": "Active",
+      "CreatedAt": "2026-11-13 09:00:00",
+      "UpdatedAt": "2026-11-13 20:03:57"
+    },
+    {
+      "ID": "USR-0002",
+      "Username": "pokhara_school",
+      "Pin": "1234",
+      "Email": "info@pokharaschool.edu.np",
+      "Phone": "9846012345",
+      "Address": "Pokhara-8, Gandaki",
+      "SchoolNameEn": "",
+      "SchoolNameNp": "",
+      "SchoolAddress": "",
+      "RenewDate": "2026-11-13",
+      "ValidFrom": "2026-11-21",
+      "RenewalPeriod": "3 Days",
+      "ExpiryDate": "2026-11-24",
+      "Status": "Suspended",
+      "CreatedAt": "2026-11-10 10:15:00",
+      "UpdatedAt": "2026-11-13 20:08:01"
+    },
+    {
+      "ID": "USR-0003",
+      "Username": "gandaki_pro",
+      "Pin": "1234",
+      "Email": "admin@gandakipro.com",
+      "Phone": "9856098765",
+      "Address": "Lakeside, Pokhara",
+      "SchoolNameEn": "",
+      "SchoolNameNp": "",
+      "SchoolAddress": "",
+      "RenewDate": "2026-10-01",
+      "ValidFrom": "2026-10-01",
+      "RenewalPeriod": "Unlimited",
+      "ExpiryDate": null,
+      "Status": "Inactive",
+      "CreatedAt": "2026-10-01 08:30:00",
+      "UpdatedAt": "2026-11-13 20:36:27"
+    }
+  ]
+}
